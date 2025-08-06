@@ -1,0 +1,88 @@
+from pathlib import Path
+
+# Contenido básico del archivo index.html con botones interactivos para 4 semestres
+html_content = """
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Malla Interactiva</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 30px; background: #f4f4f4; }
+        .semestre { margin: 20px auto; width: 80%; max-width: 600px; background: white; border-radius: 8px; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: none; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; border: none; border-radius: 5px; background-color: #5cb85c; color: white; cursor: pointer; }
+        button:hover { background-color: #4cae4c; }
+    </style>
+</head>
+<body>
+
+    <h1>Malla Interactiva Técnico Veterinaria</h1>
+
+    <button onclick="mostrar('sem1')">Desbloquear 1er semestre</button>
+    <div id="sem1" class="semestre">
+        <h2>1er semestre</h2>
+        <ul>
+            <li>Asistencia clínica de animales pequeños</li>
+            <li>Responsabilidad y Tenencia de animales de compañía</li>
+            <li>Técnicas de Enfermería General</li>
+            <li>Nivelación Matemática</li>
+            <li>Taller de nivelación de Competencias Comunicativas</li>
+            <li>Taller de identidad Personal y Social</li>
+        </ul>
+        <button onclick="mostrar('sem2')">Desbloquear 2do semestre</button>
+    </div>
+
+    <div id="sem2" class="semestre">
+        <h2>2do semestre</h2>
+        <ul>
+            <li>Asistencia en Laboratorio Veterinario</li>
+            <li>Sanidad de la Producción Animal</li>
+            <li>Reproducción Animal</li>
+            <li>Producción de forraje y alimentación animal</li>
+            <li>Desarrollo de habilidades comunicativas</li>
+            <li>Taller de desarrollo personal</li>
+        </ul>
+        <button onclick="mostrar('sem3')">Desbloquear 3er semestre</button>
+    </div>
+
+    <div id="sem3" class="semestre">
+        <h2>3er semestre</h2>
+        <ul>
+            <li>Técnicas de asistencia en pabellón</li>
+            <li>Inspección en plantas faenadoras</li>
+            <li>Técnicas de Ventas</li>
+            <li>Producción de Rumiantes</li>
+            <li>Transferencia Tecnológica</li>
+            <li>Ética profesional</li>
+            <li>Taller de preparación laboral</li>
+        </ul>
+        <button onclick="mostrar('sem4')">Desbloquear 4to semestre</button>
+    </div>
+
+    <div id="sem4" class="semestre">
+        <h2>4to semestre</h2>
+        <ul>
+            <li>Tecnología de los alimentos</li>
+            <li>Aseguramiento de calidad e inocuidad alimentaria</li>
+            <li>Producción de monogástricos</li>
+            <li>Administración de empresas</li>
+            <li>Desarrollo de proyectos</li>
+            <li>Proyectos colaborativos</li>
+        </ul>
+    </div>
+
+    <script>
+        function mostrar(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
+"""
+
+# Guardar como archivo
+output_path = Path("/mnt/data/index.html")
+output_path.write_text(html_content, encoding='utf-8')
+
+output_path.name
